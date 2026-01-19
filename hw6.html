@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Sum of Arguments & Trigonometry</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>Sum of Arguments</h2>
+
+        <button onclick="sumValues(10, 20, 30, 40)">Calculate Sum</button>
+        <p id="sumResult"></p>
+
+        <h2>Trigonometric Values</h2>
+
+        <input type="number" id="degree" placeholder="Enter degree">
+        <button onclick="showTrig()">Show Values</button>
+
+        <p id="trigResult"></p>
+    </div>
+
+    <script>
+        // Function to calculate sum of arguments
+        function sumValues() {
+            var sum = 0;
+
+            for (var i = 0; i < arguments.length; i++) {
+                sum += arguments[i];
+            }
+
+            document.getElementById("sumResult").innerHTML =
+                "Sum of arguments: " + sum;
+        }
+
+        // Function to show trigonometric values
+        function showTrig() {
+            var degree = document.getElementById("degree").value;
+            var radian = degree * (Math.PI / 180);
+
+            var sinValue = Math.sin(radian).toFixed(2);
+            var cosValue = Math.cos(radian).toFixed(2);
+            var tanValue = Math.tan(radian).toFixed(2);
+
+            document.getElementById("trigResult").innerHTML =
+                "Sin(" + degree + "°) = " + sinValue + "<br>" +
+                "Cos(" + degree + "°) = " + cosValue + "<br>" +
+                "Tan(" + degree + "°) = " + tanValue;
+        }
+    </script>
+</body>
+
+</html>
